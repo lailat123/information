@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COMMENT BOX LIMIT</title>
+    <style>
+      body {
+    font-family: Arial,sans_serif;
+    padding: 20px;
+}
+textarea {
+    width: 100%;
+    height: 150px;
+    font-size: 16px;
+    padding: 10px;
+}
+.warning {
+    color: red;
+    front_weight: bold;
+}
+.word_count{
+    margin-top: 5px;
+}  
+    </style>
+</head>
+<body>
+  <h1>this is comment(Max: 200 words)</h1>
+  <textarea id="commentBox" placeholfer="Type your comment here"></textarea>
+  <div class="word_count">
+    words: <span id="word_count">0</span>/200
+  </div>
+  <div class="warning" id="warningMsg"></div> 
+  <script>
+    const commentBox = document.getElementById("commentBox");
+const WordCount = document.getElementById("WordCount");
+const WarningMsg = document.getElementById("WarningMsg");
+ commentBox.addEventListener("input",(=> {
+    const words = commentBox.value.trim().split();
+    const count = commentBox.value.trim().()==="" ? 0: words.length;
+    WordCount.textContent=count;
+    if(count > 200){
+        WarningMsg.textContent ="200-word limit";
+        commentBox.value = words(0,200);
+        words.textContent = 200;
+    } else {
+        WarningMsg.textContent = ";"
+    }
+}));
+  </script>
+</body>
+</html>
